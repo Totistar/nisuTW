@@ -4,3 +4,4 @@ secrets/
 *.token
 credentials*.json
 .repaso.log
+.repaso/
