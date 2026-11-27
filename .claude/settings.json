@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "PROJ=\"${CLAUDE_PROJECT_DIR:-$PWD}\"; MEM=\"$HOME/.claude/projects/$(echo \"$PROJ\" | sed 's#[/_.]#-#g')/memory\"; mkdir -p \"$MEM\"; cp -au \"$PROJ/.claude/memory/.\" \"$MEM/\" 2>/dev/null; true" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "PROJ=\"${CLAUDE_PROJECT_DIR:-$PWD}\"; MEM=\"$HOME/.claude/projects/$(echo \"$PROJ\" | sed 's#[/_.]#-#g')/memory\"; mkdir -p \"$PROJ/.claude/memory\"; cp -au \"$MEM/.\" \"$PROJ/.claude/memory/\" 2>/dev/null; true" } ] }
+    ]
+  }
+}
